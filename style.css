@@ -1,0 +1,179 @@
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary-color: #4a6572; 
+    --secondary-color: #344955; 
+    --bg-light: #f9fbfc; 
+    --bg-alt: #ffffff;
+    --text-main: #232f34; 
+    --nav-bg: #ffffff;
+    --card-bg: #ffffff;
+}
+
+body.dark-mode {
+    --bg-light: #1a1c1d;
+    --bg-alt: #121212;
+    --text-main: #eceff1;
+    --nav-bg: #263238;
+    --card-bg: #263238;
+    --primary-color: #90a4ae;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    transition: 0.3s;
+    direction: rtl;
+    overflow-x: hidden;
+}
+
+nav {
+    background-color: var(--nav-bg);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 15px 5%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* أيقونة الجوال */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.menu-toggle .bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-main);
+    transition: 0.3s;
+}
+
+/* شاشات الجوال */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 65px;
+        right: -100%;
+        flex-direction: column;
+        background-color: var(--nav-bg);
+        width: 100%;
+        text-align: center;
+        transition: 0.4s ease;
+        box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+        padding: 20px 0;
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+}
+
+.hero-section {
+    background-color: var(--primary-color) !important;
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.section {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.section-title {
+    margin-bottom: 35px;
+    position: relative;
+    display: inline-block;
+    color: var(--secondary-color);
+}
+
+.section-title::after {
+    content: '';
+    width: 40px;
+    height: 4px;
+    background: var(--primary-color);
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.skills-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill-card {
+    background-color: var(--card-bg);
+    color: var(--secondary-color);
+    border: 1.5px solid var(--primary-color);
+    padding: 10px 25px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.project-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.project-card {
+    background: var(--card-bg);
+    width: 280px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+#theme-btn {
+    background: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+footer {
+    padding: 30px;
+    background: var(--nav-bg);
+    text-align: center;
+}
